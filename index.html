@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profil Perusahaan - GoService</title>
+  <style>
+    /* Reset & base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    header nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header nav .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+    header nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    header nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    header nav ul li a:hover {
+      color: #c8facc;
+    }
+    section {
+      padding: 3rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .hero {
+      background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+      color: white;
+      height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding-left: 3rem;
+      border-radius: 8px;
+      box-shadow: inset 0 0 0 1000px rgba(0,0,0,0.4);
+      margin-bottom: 3rem;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    }
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 600px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .service-card {
+      background: white;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    .service-card h3 {
+      margin-bottom: 0.8rem;
+      color: #4CAF50;
+    }
+    .service-card p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+    .order-form {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: auto;
+      margin-bottom: 3rem;
+    }
+    .order-form h2 {
+      margin-bottom: 1rem;
+      color: #4CAF50;
+      text-align: center;
+    }
+    .order-form label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+    .order-form input, .order-form select, .order-form textarea {
+      width: 100%;
+      padding: 0.6rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    .order-form input:focus, .order-form select:focus, .order-form textarea:focus {
+      border-color: #4CAF50;
+      outline: none;
+    }
+    .order-form button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      font-size: 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      width: 100%;
+    }
+    .order-form button:hover {
+      background: #45a049;
+    }
+    .testimonials {
+      background: #e8f5e9;
+      padding: 2rem;
+      border-radius: 10px;
+      max-width: 900px;
+      margin: auto;
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonials h2 {
+      text-align: center;
+      color: #2e7d32;
+      margin-bottom: 1.5rem;
+    }
+    .testimonial-slide {
+      display: none;
+      text-align: center;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #2f2f2f;
+      min-height: 100px;
+      padding: 0 1rem;
+    }
+    .testimonial-slide.active {
+      display: block;
+      animation: fadeIn 1s ease;
+    }
+    .testimonial-author {
+      margin-top: 1rem;
+      font-weight: 700;
+      color: #4CAF50;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    footer {
+      background: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 1rem 2rem;
+      margin-top: 3rem;
+    }
+    /* Responsive Nav for small screens */
+    @media (max-width: 768px) {
+      header nav ul {
+        flex-direction: column;
+        background: #4CAF50;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        display: none;
+        border-radius: 0 0 0 10px;
+      }
+      header nav ul.show {
+        display: flex;
+      }
+      header nav .menu-toggle {
+        display: block;
+        cursor: pointer;
+        font-size: 1.5rem;
+      }
+    }
+    @media (min-width: 769px) {
+      header nav .menu-toggle {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo" tabindex="0" aria-label="GoService Logo">GoService</div>
+    <div class="menu-toggle" aria-label="Toggle menu" role="button" tabindex="0">&#9776;</div>
+    <ul>
+      <li><a href="#profile">Profil</a></li>
+      <li><a href="#services">Layanan</a></li>
+      <li><a href="#order">Pesan</a></li>
+      <li><a href="#testimonials">Testimoni</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" aria-label="Hero section">
+  <h1>Solusi Jasa Cepat dan Terpercaya</h1>
+  <p>GoService hadir untuk memenuhi kebutuhan layanan harian Anda dengan mudah dan cepat. Pesan layanan kami kapan saja, di mana saja.</p>
+</section>
+
+<section id="profile" aria-labelledby="profile-title">
+  <h2 id="profile-title" style="text-align:center; margin-bottom: 2rem; color:#4CAF50;">Profil Perusahaan</h2>
+  <p style="max-width: 800px; margin: auto; font-size: 1.1rem; text-align: center;">
+    GoService adalah perusahaan layanan on-demand yang menyediakan berbagai jasa mulai dari antar makanan, transportasi, pengiriman barang, hingga layanan kebersihan dan perawatan rumah. Kami berkomitmen memberikan layanan terbaik dengan teknologi terkini dan tenaga profesional.
+  </p>
+</section>
+
+<section id="services" aria-labelledby="services-title">
+  <h2 id="services-title" style="text-align:center; margin-bottom: 2rem; color:#4CAF50;">Layanan Kami</h2>
+  <div class="services">
+    <div class="service-card" tabindex="0" role="button" aria-pressed="false" aria-label="Layanan Antar Makanan">
+      <h3>Antar Makanan</h3>
+      <p>Pesan makanan favorit Anda dari berbagai restoran dengan cepat dan mudah.</p>
+    </div>
+    <div class="service-card" tabindex="0" role="button" aria-pressed="false" aria-label="Layanan Transportasi">
+      <h3>Transportasi</h3>
+      <p>Layanan ojek dan mobil untuk perjalanan harian Anda dengan harga terjangkau.</p>
+    </div>
+    <div class="service-card" tabindex="0" role="button" aria-pressed="false" aria-label="Pengiriman Barang">
+      <h3>Pengiriman Barang</h3>
+      <p>Kirim paket dan dokumen dengan aman dan cepat ke seluruh kota.</p>
+    </div>
+    <div class="service-card" tabindex="0" role="button" aria-pressed="false" aria-label="Layanan Kebersihan">
+      <h3>Kebersihan Rumah</h3>
+      <p>Layanan bersih-bersih rumah dan kantor oleh tenaga profesional.</p>
+    </div>
+  </div>
+</section>
+
+<section id="order" aria-labelledby="order-title">
+  <form class="order-form" aria-describedby="order-desc" onsubmit="return handleOrder(event)">
+    <h2 id="order-title">Pesan Layanan</h2>
+    <p id="order-desc" style="text-align:center; margin-bottom: 1.5rem;">Isi form berikut untuk memesan layanan kami. Kami akan menghubungi Anda segera.</p>
+    <label for="name">Nama Lengkap</label>
+    <input type="text" id="name" name="name" required placeholder="Nama Anda" aria-required="true" />
+    
+    <label for="phone">Nomor Telepon</label>
+    <input type="tel" id="phone" name="phone" required placeholder="08123456789" aria-required="true" pattern="[0-9]{9,15}" />
+    
+    <label for="service">Pilih Layanan</label>
+    <select id="service" name="service" required aria-required="true">
+      <option value="" disabled selected>-- Pilih Layanan --</option>
+      <option value="antar-makanan">Antar Makanan</option>
+      <option value="transportasi">Transportasi</option>
+      <option value="pengiriman-barang">Pengiriman Barang</option>
+      <option value="kebersihan-rumah">Kebersihan Rumah</option>
+    </select>
+    
+    <label for="details">Detail Pesanan</label>
+    <textarea id="details" name="details" rows="4" placeholder="Tuliskan detail tambahan..." ></textarea>
+    
+    <button type="submit" aria-label="Kirim Pesanan">Kirim Pesanan</button>
+  </form>
+</section>
+
+<section id="testimonials" aria-labelledby="testimonials-title">
+  <div class="testimonials">
+    <h2 id="testimonials-title">Testimoni Pelanggan</h2>
+    <div class="testimonial-slide active" role="region" aria-live="polite">
+      <p>"Layanan antar makanan GoService sangat cepat dan makanannya selalu sampai dalam kondisi baik. Sangat membantu!"</p>
+      <div class="testimonial-author">- Rina, Jakarta</div>
+    </div>
+    <div class="testimonial-slide" role="region" aria-live="polite">
+      <p>"Driver transportasi sangat ramah dan tepat waktu. Harga juga sangat bersaing."</p>
+      <div class="testimonial-author">- Budi, Bandung</div>
+    </div>
+    <div class="testimonial-slide" role="region" aria-live="polite">
+      <p>"Pengiriman barangnya aman dan cepat sampai. Saya sangat puas dengan layanan ini."</p>
+      <div class="testimonial-author">- Sari, Surabaya</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2024 GoService. Semua hak cipta dilindungi.
+</footer>
+
+<script>
+  // Responsive menu toggle
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navUl = document.querySelector('header nav ul');
+  menuToggle.addEventListener('click', () => {
+    navUl.classList.toggle('show');
+  });
+  menuToggle.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      navUl.classList.toggle('show');
+    }
+  });
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('header nav ul li a').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      navUl.classList.remove('show');
+      const targetId = link.getAttribute('href').substring(1);
+      const targetSection = document.getElementById(targetId);
+      targetSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Testimonial slider
+  const testimonials = document.querySelectorAll('.testimonial-slide');
+  let currentTestimonial = 0;
+  function showTestimonial(index) {
+    testimonials.forEach((t, i) => {
+      t.classList.toggle('active', i === index);
+    });
+  }
+  setInterval(() => {
+    currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+    showTestimonial(currentTestimonial);
+  }, 5000);
+
+  // Handle order form submission
+  function handleOrder(event) {
+    event.preventDefault();
+    const form = event.target;
+    const name = form.name.value.trim();
+    const phone = form.phone.value.trim();
+    const service = form.service.value;
+    const details = form.details.value.trim();
+
+    if (!name || !phone || !service) {
+      alert('Mohon isi semua field yang wajib.');
+      return false;
+    }
+
+    // Simulasi pengiriman data
+    alert(`Terima kasih, ${name}! Pesanan layanan "${service.replace(/-/g, ' ')}" Anda telah kami terima. Kami akan menghubungi Anda segera di nomor ${phone}.`);
+    form.reset();
+    return false;
+  }
+</script>
+
+</body>
+</html>
